@@ -1,2 +1,1 @@
-require('fs').writeFileSync('/output/'+(n=''+require('fs').readdirSync('/input')).slice(0,-2)+'out',
-(''+require('fs').readFileSync('/input/'+n)).replace(/.*\n/,'').replace(/(.)\1*/g,a=>a.length+a[0]))
+require('fs').writeFileSync('/output/'+(n=''+require('fs').readdirSync('/input')).replace(/..$/,'out'),(''+require('fs').readFileSync('/input/'+n)).replace(/(.)\1*/g,a=>a.length+a[0]).replace(/.+\n/,''))
