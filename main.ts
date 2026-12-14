@@ -12,6 +12,6 @@ export interface Point {
 
 const INPUT = process.env.INPUT_DIR ?? '/input';
 for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
-  const path = resolve(join(INPUT, name))
-    writeFileSync(join('/output', name).slice(0, - 2) + 'out', readFileSync(path, 'utf8').replace(/(.)\1*/g, (line, value) => line.length + value).split('\n').slice(1).join('\n'));
+  const path = resolve(join(INPUT, name));
+  writeFileSync(path.replace(/in/g, 'out'), readFileSync(path, 'utf8').replace(/(.)\1*/g, (line, value) => line.length + value).split('\n').slice(1).join('\n'));
 }
